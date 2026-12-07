@@ -1,7 +1,7 @@
 # hadolint global ignore=DL3016
 
 # build environment
-FROM node:24@sha256:392e1e23f34da768d8d1f4e502b64f200d3be3465934d4b7930f57d7e2fc1989 AS build
+FROM node:24@sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc AS build
 # DO-2998: include this stage (node_modules) in the BuildKit SBOM attestation, so Docker Scout
 # sees the npm packages bundled into the static site.
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
@@ -15,8 +15,10 @@ RUN yarn install \
 && VITE_ENVIRONMENT=${TARGET_NETWORK} yarn build
 
 # production environment
-FROM nginx:1.30.3-alpine@sha256:0d3b80406a13a767339fbe2f41406d6c7da727ab89cf8fae399e81f780f814d1
-RUN apk add --no-cache libcap \
+FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+# apk upgrade: pick up Alpine security fixes released after the pinned base image was built
+RUN apk upgrade --no-cache \
+&& apk add --no-cache libcap \
 && setcap 'cap_net_bind_service=+ep' /usr/sbin/nginx \
 && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
 && sed -i 's#pid\s*/run/nginx.pid;#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf
