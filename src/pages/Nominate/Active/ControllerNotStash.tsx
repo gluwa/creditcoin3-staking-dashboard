@@ -6,7 +6,7 @@ import {
   faExclamationTriangle,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { stringUpperFirst } from '@polkadot/util';
+import { getNetworkDisplayName } from 'config/networks';
 import { ButtonPrimary, PageRow } from '@polkadot-cloud/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -51,7 +51,8 @@ export const ControllerNotStash = () => {
                     &nbsp; {t('nominate.controllerAccountsDeprecated')}
                   </h3>
                   <h4>
-                    {t('nominate.proxyprompt')} {stringUpperFirst(network)}.
+                    {t('nominate.proxyprompt')} {getNetworkDisplayName(network)}
+                    .
                   </h4>
                 </CardHeaderWrapper>
                 <div>
