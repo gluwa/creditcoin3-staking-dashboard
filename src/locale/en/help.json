@@ -78,14 +78,14 @@
         "Epoch",
         [
           "An epoch is another name for a session in {NETWORK_NAME}. Each era is divided into 2 epochs during which validators are assigned as block producers to specific time frames or slots.",
-          "1 epoch is currently 12 hours in Creditcoin."
+          "1 epoch is currently 12 hours on CTC Chain."
         ]
       ],
       "era": [
         "Era",
         [
           "At the end of each era, validators are rewarded {NETWORK_UNIT} based on how many era points they accumulated in that era. This {NETWORK_UNIT} reward is then distributed amongst the nominators of the validator via a payout.",
-          "1 era is currently 24 hours in Creditcoin."
+          "1 era is currently 24 hours on CTC Chain."
         ]
       ],
       "eraPoints": [
@@ -131,7 +131,7 @@
         [
           "Compatible Ledger devices are fully supported on staking dashboard. Use your Ledger to manage your staking activity on {NETWORK_NAME}.",
           "Using a hardware wallet ensures a secure experience, whereby your keys stay on the hardware device at all times. This is also known as cold storage, as there is no active internet connection to your wallet.",
-          "In order to import and sign transactions with your Ledger device, your device must have the {NETWORK_NAME} Ledger app installed. The {NETWORK_NAME} app can be installed via Ledger's very own Ledger Live application.",
+          "In order to import and sign transactions with your Ledger device, your device must have the {LEDGER_APP_NAME} Ledger app installed. The {LEDGER_APP_NAME} app can be installed via Ledger's very own Ledger Live application.",
           "Both USB and Bluetooth connections are supported in staking dashboard. So if your Ledger is bluetooth enabled, and your device allows bluetooth connections, you will be able to import accounts and sign transactions wirelessly through your Ledger device.",
           "Find more information about Ledger at their official website, ledger.com."
         ]
@@ -215,8 +215,8 @@
       "openAppOnLedger": [
         "Open App On Ledger",
         [
-          "This message occurs when the {NETWORK_NAME} Ledger app is not currently open on the connected device.",
-          "Open the {NETWORK_NAME} app on the Ledger device and try again."
+          "This message occurs when the {LEDGER_APP_NAME} Ledger app is not currently open on the connected device.",
+          "Open the {LEDGER_APP_NAME} app on the Ledger device and try again."
         ]
       ],
       "overSubscribed": [
@@ -228,7 +228,7 @@
       "payout": [
         "Payout",
         [
-          "Payouts are staking rewards on {NETWORK_NAME}. They depend on how many 'Era Points' your nominated validators accrue over time. Rewards are determined at the end of every Era (24 hour periods).",
+          "Payouts are staking rewards on {NETWORK_NAME}. They depend on how many 'Era Points' your nominated validators accrue over time. Rewards are determined at the end of every Era (24 hour periods). 'Pending Payouts' shows the accumulated rewards for the last 7 Eras.",
           "To receive staking rewards, a Payout needs to be requested. Any nominator backing the validator in question can request a Payout.",
           "One payout request triggers the reward payout for every nominator."
         ]
@@ -366,7 +366,7 @@
       "validator": [
         "Validator",
         [
-          "Validators play a key role in Creditcoin to secure the network and produce blocks.",
+          "Validators play a key role on CTC Chain to secure the network and produce blocks.",
           "As a nominator, you choose which validators you wish to back, and receive rewards for doing so."
         ]
       ],
@@ -394,7 +394,7 @@
       "claimRewards": "Claiming Nomination Pool Rewards",
       "connectAccounts": "How to Connect Your Accounts",
       "createPools": "Creating Nomination Pools",
-      "creditcoinDocs": "Link to Creditcoin documentation",
+      "creditcoinDocs": "Link to CTC Chain documentation",
       "howToUse": "How to Use the Staking Dashboard: Overview",
       "rebonding": "Rebonding",
       "stakeDot": "Staking your CTC",

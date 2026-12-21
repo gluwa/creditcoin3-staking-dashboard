@@ -3,15 +3,11 @@
 
 import { faBullhorn as faBack } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  capitalizeFirstLetter,
-  planckToUnit,
-  rmCommas,
-  sortWithNull,
-} from '@polkadot-cloud/utils';
+import { planckToUnit, rmCommas, sortWithNull } from '@polkadot-cloud/utils';
 import BigNumber from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { getNetworkDisplayName } from 'config/networks';
 import { useBondedPools } from 'contexts/Pools/BondedPools';
 import { usePoolsConfig } from 'contexts/Pools/PoolsConfig';
 import type { BondedPool } from 'contexts/Pools/types';
@@ -71,7 +67,7 @@ export const Announcements = () => {
       title: t('overview.networkCurrentlyStaked', {
         total: planckToUnit(totalStaked, units).integerValue().toFormat(),
         unit,
-        network: capitalizeFirstLetter(network),
+        network: getNetworkDisplayName(network),
       }),
       subtitle: t('overview.networkCurrentlyStakedSubtitle', {
         unit,

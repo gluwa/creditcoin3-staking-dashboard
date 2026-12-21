@@ -23,7 +23,7 @@ import {
   setLocalEraExposure,
   setLocalUnclaimedPayouts,
 } from './Utils';
-import { isNetworkUpgraded } from 'contexts/Staking/Utils';
+import { UpgradedNetworks } from 'consts';
 
 const worker = new Worker();
 
@@ -181,10 +181,7 @@ export const PayoutsProvider = ({
     );
     const unclaimedRewards: Record<string, string[]> = {};
 
-    if (
-      activeEra?.index &&
-      isNetworkUpgraded(network, activeEra.index.toString())
-    ) {
+    if (UpgradedNetworks.includes(network)) {
       // For upgraded networks, we need to check claimedRewards for each era and validator
 
       // First, collect all the multicall parameters for claimedRewards

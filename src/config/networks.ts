@@ -1,11 +1,23 @@
 // Copyright 2023 @paritytech/polkadot-staking-dashboard authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { capitalizeFirstLetter } from '@polkadot-cloud/utils';
 import { DefaultParams } from 'consts';
 import CreditcoinIconSVG from 'img/ic_creditcoin.svg?react';
 import CreditcoinLogoSVG from 'img/logo_creditcoin.svg?react';
 
 import type { Network, NetworkName, Networks } from 'types';
+
+export const getNetworkDisplayName = (name: NetworkName) => {
+  switch (name) {
+    case 'creditcoin':
+      return 'CTC Chain';
+    case 'creditcoinTest':
+      return 'CTC Chain Testnet';
+    default:
+      return capitalizeFirstLetter(name);
+  }
+};
 
 const CreditcoinTokenSVG = CreditcoinIconSVG;
 
@@ -15,7 +27,7 @@ type NetworkConfig = {
   namespace?: string;
   subscanEndpoint: string;
   subscanUrl: string;
-  activeEraWhenUpgraded?: number;
+  currentEraWhenUpgraded?: number;
 };
 
 const makeCreditcoinNetwork = ({
@@ -24,7 +36,7 @@ const makeCreditcoinNetwork = ({
   namespace,
   subscanEndpoint,
   subscanUrl,
-  activeEraWhenUpgraded,
+  currentEraWhenUpgraded,
 }: NetworkConfig): Network => {
   return {
     name,
@@ -32,7 +44,14 @@ const makeCreditcoinNetwork = ({
     namespace: namespace ?? '09573a3526818a8ecd6eb92f60f1175d',
     subscanEndpoint,
     subscanUrl,
-    activeEraWhenUpgraded,
+    currentEraWhenUpgraded,
+    // CC3's runtime configures `pallet_staking::FixedNominationsQuota<16>` (a flat cap of
+    // 16, matching Polkadot's historical MAX_NOMINATIONS). It is a type parameter rather
+    // than a `#[pallet::constant]`, so it is not exposed in metadata and must be set here.
+    // Confirmed against runtime/src/lib.rs by the CC3 runtime team (unchanged by the
+    // stable2409 -> stable2512 SDK bump). Revisit only if the runtime switches to a
+    // balance-tiered NominationsQuota.
+    maxNominations: 16,
 
     api: {
       unit: 'CTC',
@@ -110,7 +129,7 @@ const makeNetworkList = () => {
       namespace: '09573a3526818a8ecd6eb92f60f1175d',
       subscanEndpoint: 'https://subscan-cc3-testnet.creditcoin.network',
       subscanUrl: 'https://creditcoin3-testnet.subscan.io',
-      activeEraWhenUpgraded: 7,
+      currentEraWhenUpgraded: 4,
     });
   }
   networks.creditcoinTest = makeCreditcoinNetwork({
@@ -125,7 +144,7 @@ const makeNetworkList = () => {
     namespace: '09573a3526818a8ecd6eb92f60f1175d',
     subscanEndpoint: 'https://subscan-cc3-testnet.creditcoin.network',
     subscanUrl: 'https://creditcoin3-testnet.subscan.io',
-    activeEraWhenUpgraded: 557,
+    currentEraWhenUpgraded: 557,
   });
   networks.creditcoin = makeCreditcoinNetwork({
     name: 'creditcoin',
@@ -139,6 +158,7 @@ const makeNetworkList = () => {
     namespace: 'creditcoin-mainnet',
     subscanEndpoint: 'https://subscan-cc3-mainnet.creditcoin.network',
     subscanUrl: 'https://creditcoin.subscan.io',
+    currentEraWhenUpgraded: 384,
   });
   if (import.meta.env.DEV) {
     networks.creditcoinLocal = makeCreditcoinNetwork({
