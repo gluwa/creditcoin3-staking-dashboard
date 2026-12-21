@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { capitalizeFirstLetter, planckToUnit } from '@polkadot-cloud/utils';
+import { getNetworkDisplayName } from 'config/networks';
 import { useApi } from 'contexts/Api';
 import { useNetwork } from 'contexts/Network';
 import { useNetworkMetrics } from 'contexts/NetworkMetrics';
@@ -29,7 +30,8 @@ export const useFillVariables = () => {
       ([, [key, val]]: AnyJson) => {
         const varsToValues = [
           ['{NETWORK_UNIT}', networkData.unit],
-          ['{NETWORK_NAME}', capitalizeFirstLetter(networkData.name)],
+          ['{NETWORK_NAME}', getNetworkDisplayName(networkData.name)],
+          ['{LEDGER_APP_NAME}', capitalizeFirstLetter(networkData.name)],
           [
             '{MAX_NOMINATOR_REWARDED_PER_VALIDATOR}',
             maxNominatorRewardedPerValidator.toString(),
