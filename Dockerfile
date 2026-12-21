@@ -11,7 +11,7 @@ WORKDIR /app
 COPY . .
 RUN corepack enable && corepack prepare yarn@3.3.1 --activate
 
-RUN yarn install \
+RUN yarn install --immutable \
 && VITE_ENVIRONMENT=${TARGET_NETWORK} yarn build
 
 # production environment
