@@ -3,9 +3,8 @@ import { Title } from 'library/Prompt/Title';
 import { useTranslation } from 'react-i18next';
 import { PromptSelectItem } from 'library/Prompt/Wrappers';
 import { useNetwork } from 'contexts/Network';
-import { NetworkList } from 'config/networks';
+import { getNetworkDisplayName, NetworkList } from 'config/networks';
 import { usePrompt } from 'contexts/Prompt';
-import { capitalizeFirstLetter } from '@polkadot-cloud/utils';
 
 export const ProvidersPrompt = () => {
   const { t } = useTranslation();
@@ -24,7 +23,7 @@ export const ProvidersPrompt = () => {
         <h4 className="subheading">
           {t('selectRpcProvider', {
             ns: 'modals',
-            network: capitalizeFirstLetter(network),
+            network: getNetworkDisplayName(network),
           })}
         </h4>
         {Object.entries(rpcProviders)?.map(([key, url], i) => {

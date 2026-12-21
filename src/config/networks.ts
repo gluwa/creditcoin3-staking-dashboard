@@ -1,11 +1,23 @@
 // Copyright 2023 @paritytech/polkadot-staking-dashboard authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { capitalizeFirstLetter } from '@polkadot-cloud/utils';
 import { DefaultParams } from 'consts';
 import CreditcoinIconSVG from 'img/ic_creditcoin.svg?react';
 import CreditcoinLogoSVG from 'img/logo_creditcoin.svg?react';
 
 import type { Network, NetworkName, Networks } from 'types';
+
+export const getNetworkDisplayName = (name: NetworkName) => {
+  switch (name) {
+    case 'creditcoin':
+      return 'CTC Chain';
+    case 'creditcoinTest':
+      return 'CTC Chain Testnet';
+    default:
+      return capitalizeFirstLetter(name);
+  }
+};
 
 const CreditcoinTokenSVG = CreditcoinIconSVG;
 

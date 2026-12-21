@@ -1,7 +1,7 @@
 // Copyright 2023 @paritytech/polkadot-staking-dashboard authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { capitalizeFirstLetter } from '@polkadot-cloud/utils';
+import { getNetworkDisplayName } from 'config/networks';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApi } from 'contexts/Api';
@@ -24,12 +24,12 @@ export const NetworkBar = () => {
   const LEGAL_DISCLOSURES_URL = import.meta.env.VITE_LEGAL_DISCLOSURES_URL;
 
   const [networkName, setNetworkName] = useState<string>(
-    capitalizeFirstLetter(network)
+    getNetworkDisplayName(network)
   );
 
   useEffect(() => {
     setNetworkName(
-      `${capitalizeFirstLetter(network)}${isLightClient ? ` Light` : ``}`
+      `${getNetworkDisplayName(network)}${isLightClient ? ` Light` : ``}`
     );
   }, [network, isLightClient]);
 

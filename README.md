@@ -33,7 +33,7 @@ Upload your SVG icon as a React component. Look at the existing icons as example
 
 Next, add your operator details to the `ValidatorCommunity` object. Only provide the validator(s) for the particular network(s) you are operating in.
 
-The following example defines 2 validators on the Creditcoin Mainnet, and 1 on the Creditcoin Testnet:
+The following example defines 2 validators on CTC Chain, and 1 on CTC Chain Testnet:
 
 ```typescript
 export const ValidatorCommunity = [

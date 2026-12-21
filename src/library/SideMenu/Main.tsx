@@ -22,7 +22,7 @@ import { Primary } from './Primary';
 import { LogoWrapper } from './Wrapper';
 
 import CreditcoinLogoMini from 'img/creditcoinLogoMini.svg?react';
-import CreditcoinLogoNormal from 'img/creditcoinLogoNormal.svg?react';
+import CtcChainLogoNormal from 'img/ctcChainLogoNormal.png';
 
 export const Main = () => {
   const { t, i18n } = useTranslation('base');
@@ -145,7 +145,11 @@ export const Main = () => {
         $minimised={sideMenuMinimised}
         onClick={() => window.open(CreditcoinUrl, '_blank')}
       >
-        {sideMenuMinimised ? <CreditcoinLogoMini /> : <CreditcoinLogoNormal />}
+        {sideMenuMinimised ? (
+          <CreditcoinLogoMini />
+        ) : (
+          <img src={CtcChainLogoNormal} alt="CTC Chain" height={24} />
+        )}
       </LogoWrapper>
 
       {pageConfig.categories.map(
