@@ -3,7 +3,7 @@
 
 import { faCompressAlt, faExpandAlt } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { capitalizeFirstLetter } from '@polkadot-cloud/utils';
+import { getNetworkDisplayName } from 'config/networks';
 import FeedbackSVG from '../../img/ic_feedback.svg?react';
 import ResourcesSVG from '../../img/ic_resources.svg?react';
 import throttle from 'lodash.throttle';
@@ -101,7 +101,7 @@ export const SideMenu = () => {
         <Heading title={t('network')} minimised={sideMenuMinimised} />
         <Secondary
           classes={[apiStatusClass]}
-          name={capitalizeFirstLetter(network)}
+          name={getNetworkDisplayName(network)}
           onClick={() => openModal({ key: 'Networks' })}
           icon={{
             Svg: networkData.brand.inline.svg,

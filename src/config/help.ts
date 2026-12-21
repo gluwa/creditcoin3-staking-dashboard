@@ -22,7 +22,7 @@ export const HelpConfig: HelpItems = [
       'Reserve Balance For Existential Deposit',
     ],
     external: [
-      ['creditcoinDocs', 'https://docs.creditcoin.org', 'docs.creditcoin.org'],
+      ['creditcoinDocs', 'https://docs.ctcchain.org', 'docs.ctcchain.org'],
     ],
   },
   {
