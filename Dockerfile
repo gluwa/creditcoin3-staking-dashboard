@@ -11,11 +11,11 @@ WORKDIR /app
 COPY . .
 RUN corepack enable && corepack prepare yarn@3.3.1 --activate
 
-RUN yarn install \
+RUN yarn install --immutable \
 && VITE_ENVIRONMENT=${TARGET_NETWORK} yarn build
 
 # production environment
-FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+FROM nginx:1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
 # apk upgrade: pick up Alpine security fixes released after the pinned base image was built
 RUN apk upgrade --no-cache \
 && apk add --no-cache libcap \
