@@ -200,12 +200,14 @@ export const IdentityWrapper = styled(motion.div)`
     width: 100%;
     height: 3.25rem;
     padding: 0 0 0 0.2rem;
+    position: relative;
   }
   h4 {
     color: var(--text-color-secondary);
     font-family: Inter-SB, sans-serif;
     position: absolute;
     top: 0;
+    left: 0.2rem;
     height: 3.25rem;
     line-height: 3.25rem;
     padding: 0 0 0 0.3rem;
@@ -214,7 +216,7 @@ export const IdentityWrapper = styled(motion.div)`
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: 1rem;
-    width: 100%;
+    width: calc(100% - 0.2rem);
 
     > span {
       color: var(--text-color-secondary);
