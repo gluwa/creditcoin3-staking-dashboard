@@ -224,6 +224,35 @@ export const IdentityWrapper = styled(motion.div)`
       position: relative;
       top: -0.1rem;
     }
+
+    /* A name followed by its account address: the name is truncated first, the address is
+       always shown in full. */
+    &.with-address {
+      display: flex;
+
+      > .name {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 1;
+        font-size: inherit;
+        margin-left: 0;
+        top: 0;
+
+        > span {
+          opacity: 0.75;
+          font-size: 0.88rem;
+          margin-left: 0.35rem;
+          position: relative;
+          top: -0.1rem;
+        }
+      }
+
+      > .address {
+        flex: 0 0 auto;
+      }
+    }
   }
 `;
 

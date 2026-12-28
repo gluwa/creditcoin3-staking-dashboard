@@ -6,6 +6,7 @@ import { useBondedPools } from 'contexts/Pools/BondedPools';
 import { Polkicon } from '@polkadot-cloud/react';
 import { IdentityWrapper } from 'library/ListItem/Wrappers';
 import type { PoolIdentityProps } from '../types';
+import { NamedAddress, isAddressDisplay } from './NamedAddress';
 
 export const PoolIdentity = ({
   pool: { addresses, id },
@@ -24,8 +25,10 @@ export const PoolIdentity = ({
       <div className="inner">
         {!metadataSynced ? (
           <h4>{ellipsisFn(addresses.stash)}</h4>
-        ) : (
+        ) : isAddressDisplay(display, addresses.stash) ? (
           <h4>{display}</h4>
+        ) : (
+          <NamedAddress name={display} address={addresses.stash} />
         )}
       </div>
     </IdentityWrapper>

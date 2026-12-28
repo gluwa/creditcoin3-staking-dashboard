@@ -8,6 +8,7 @@ import { Polkicon } from '@polkadot-cloud/react';
 import { IdentityWrapper } from 'library/ListItem/Wrappers';
 import { getIdentityDisplay } from '../../ValidatorList/ValidatorItem/Utils';
 import type { IdentityProps } from '../types';
+import { NamedAddress } from './NamedAddress';
 
 export const Identity = ({ address }: IdentityProps) => {
   const { validatorIdentities, validatorSupers, validatorsFetched } =
@@ -33,7 +34,7 @@ export const Identity = ({ address }: IdentityProps) => {
       <Polkicon address={address} size="2rem" />
       <div className="inner">
         {validatorsFetched && display !== null ? (
-          <h4>{display}</h4>
+          <NamedAddress name={display} address={address} />
         ) : (
           <h4>{ellipsisFn(address, 6)}</h4>
         )}
