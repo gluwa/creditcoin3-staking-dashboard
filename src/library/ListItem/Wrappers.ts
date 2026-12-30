@@ -200,12 +200,14 @@ export const IdentityWrapper = styled(motion.div)`
     width: 100%;
     height: 3.25rem;
     padding: 0 0 0 0.2rem;
+    position: relative;
   }
   h4 {
     color: var(--text-color-secondary);
     font-family: Inter-SB, sans-serif;
     position: absolute;
     top: 0;
+    left: 0.2rem;
     height: 3.25rem;
     line-height: 3.25rem;
     padding: 0 0 0 0.3rem;
@@ -214,7 +216,7 @@ export const IdentityWrapper = styled(motion.div)`
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: 1rem;
-    width: 100%;
+    width: calc(100% - 0.2rem);
 
     > span {
       color: var(--text-color-secondary);
@@ -223,6 +225,35 @@ export const IdentityWrapper = styled(motion.div)`
       margin-left: 0.35rem;
       position: relative;
       top: -0.1rem;
+    }
+
+    /* A name followed by its account address: the name is truncated first, the address is
+       always shown in full. */
+    &.with-address {
+      display: flex;
+
+      > .name {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 1;
+        font-size: inherit;
+        margin-left: 0;
+        top: 0;
+
+        > span {
+          opacity: 0.75;
+          font-size: 0.88rem;
+          margin-left: 0.35rem;
+          position: relative;
+          top: -0.1rem;
+        }
+      }
+
+      > .address {
+        flex: 0 0 auto;
+      }
     }
   }
 `;

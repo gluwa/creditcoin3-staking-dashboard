@@ -24,10 +24,14 @@ import { SubmitTx } from 'library/SubmitTx';
 import { useOverlay } from '@polkadot-cloud/react/hooks';
 import { useNetwork } from 'contexts/Network';
 import { useActiveAccounts } from 'contexts/ActiveAccounts';
+import { useBondedPools } from 'contexts/Pools/BondedPools';
+import { PoolIdentifiers } from './PoolIdentifiers';
 
 export const JoinPool = () => {
   const { t } = useTranslation('modals');
+  const { t: tLibrary } = useTranslation('library');
   const { api } = useApi();
+  const { getBondedPool } = useBondedPools();
   const {
     networkData: { units },
   } = useNetwork();
@@ -134,6 +138,12 @@ export const JoinPool = () => {
       <Close />
       <ModalPadding>
         <h2 className="title unbounded">{t('joinPool')}</h2>
+        <PoolIdentifiers
+          id={poolId}
+          stash={getBondedPool(poolId)?.addresses?.stash ?? null}
+          idLabel={tLibrary('poolId')}
+          addressLabel={tLibrary('address')}
+        />
         <BondFeedback
           syncing={largestTxFee.isZero()}
           joiningPool

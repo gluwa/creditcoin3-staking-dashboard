@@ -24,6 +24,7 @@ RUN apk upgrade --no-cache \
 && sed -i 's#pid\s*/run/nginx.pid;#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf
 USER nginx
 HEALTHCHECK CMD wget -O /dev/null http://localhost || exit 1
+COPY --chown=nginx:nginx nginx/security-headers.conf /etc/nginx/conf.d/security-headers.conf
 COPY --from=build --chown=nginx:nginx /app/build /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
