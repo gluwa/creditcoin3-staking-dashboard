@@ -11,6 +11,13 @@ const config = existsSync(configPath) ? readFileSync(configPath, 'utf8') : '';
 const header = (name: string) =>
   config.match(new RegExp(`^add_header ${name} "([^"]*)" always;$`, 'm'))?.[1];
 
+const directive = (name: string) =>
+  header('Content-Security-Policy')
+    ?.split(';')
+    .map((entry) => entry.trim().split(/\s+/))
+    .find(([key]) => key === name)
+    ?.slice(1);
+
 test('the image serves the security headers file', () => {
   expect(readFileSync('Dockerfile', 'utf8')).toMatch(
     /^COPY .*nginx\/security-headers\.conf \/etc\/nginx\/conf\.d\//m
@@ -19,15 +26,20 @@ test('the image serves the security headers file', () => {
 
 test('no page can show the dashboard inside a frame', () => {
   expect(header('X-Frame-Options')).toBe('DENY');
-  expect(header('Content-Security-Policy')).toBe("frame-ancestors 'none'");
+  expect(directive('frame-ancestors')).toEqual(["'none'"]);
 });
 
-test('the report-only policy allows the endpoints of every network', () => {
-  const connectSrc = header('Content-Security-Policy-Report-Only')
-    ?.split(';')
-    .map((directive) => directive.trim().split(/\s+/))
-    .find(([name]) => name === 'connect-src');
+test('the policy is enforced and does not allow inline scripts', () => {
+  expect(config).not.toContain('Content-Security-Policy-Report-Only');
+  expect(directive('default-src')).toEqual(["'self'"]);
+  expect(directive('script-src')).toEqual([
+    "'self'",
+    "'wasm-unsafe-eval'",
+    'https://static.cloudflareinsights.com',
+  ]);
+});
 
+test('the policy allows the endpoints of every network', () => {
   // creditcoinLocal only exists with the vite dev server, which nginx does not serve.
   const endpoints = Object.values(NetworkList)
     .filter(({ name }) => name !== 'creditcoinLocal')
@@ -41,5 +53,5 @@ test('the report-only policy allows the endpoints of every network', () => {
     });
 
   expect(endpoints.length).toBeGreaterThan(0);
-  expect(connectSrc).toEqual(expect.arrayContaining(endpoints));
+  expect(directive('connect-src')).toEqual(expect.arrayContaining(endpoints));
 });
