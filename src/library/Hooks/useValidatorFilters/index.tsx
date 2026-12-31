@@ -7,6 +7,7 @@ import { useValidators } from 'contexts/Validators/ValidatorEntries';
 import type { AnyFunction, AnyJson } from 'types';
 import { useStaking } from 'contexts/Staking';
 import { MaxEraRewardPointsEras } from 'consts';
+import { getIdentityRawDisplay } from 'library/ValidatorList/ValidatorItem/Utils';
 
 export const useValidatorFilters = () => {
   const { t } = useTranslation('library');
@@ -227,7 +228,7 @@ export const useValidatorFilters = () => {
     const filteredList: any = [];
     for (const validator of list) {
       const identity = validatorIdentities[validator.address] ?? null;
-      const identityRaw = identity?.[0]?.info?.display?.Raw ?? '';
+      const identityRaw = getIdentityRawDisplay(identity) ?? '';
       const identityAsBytes = u8aToString(u8aUnwrapBytes(identityRaw));
       const identitySearch = (
         identityAsBytes === '' ? identityRaw : identityAsBytes
@@ -235,7 +236,7 @@ export const useValidatorFilters = () => {
 
       const superIdentity = validatorSupers[validator.address] ?? null;
       const superIdentityRaw =
-        superIdentity?.identity?.[0]?.info?.display?.Raw ?? '';
+        getIdentityRawDisplay(superIdentity?.identity) ?? '';
       const superIdentityAsBytes = u8aToString(
         u8aUnwrapBytes(superIdentityRaw)
       );
@@ -243,9 +244,8 @@ export const useValidatorFilters = () => {
         superIdentityAsBytes === '' ? superIdentityRaw : superIdentityAsBytes
       ).toLowerCase();
 
-      if (validator.address.toLowerCase().includes(searchTerm.toLowerCase()))
-        filteredList.push(validator);
       if (
+        validator.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
         identitySearch.includes(searchTerm.toLowerCase()) ||
         superIdentitySearch.includes(searchTerm.toLowerCase())
       )
