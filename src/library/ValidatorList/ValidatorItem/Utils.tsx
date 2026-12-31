@@ -4,10 +4,13 @@
 import { u8aToString, u8aUnwrapBytes } from '@polkadot/util';
 import type BigNumber from 'bignumber.js';
 import { MaxEraRewardPointsEras } from 'consts';
+import type { Identity } from 'contexts/Validators/types';
 
 // Get the raw display name of an on-chain identity. `identityOf` returns either the registration
 // itself or, on runtimes that store usernames with it, a `[registration, username]` tuple.
-export const getIdentityRawDisplay = (identity: any) =>
+export const getIdentityRawDisplay = (
+  identity: Identity | undefined
+): string | null =>
   (Array.isArray(identity) ? identity[0] : identity)?.info?.display?.Raw ??
   null;
 
@@ -25,7 +28,7 @@ export const getIdentityDisplay = (_identity: any, _superIdentity: any) => {
   const superRawAsBytes = u8aToString(u8aUnwrapBytes(superRaw));
 
   // check if super identity has been byte encoded
-  const superIdentityAsBytes = u8aToString(u8aUnwrapBytes(superDisplay));
+  const superIdentityAsBytes = u8aToString(u8aUnwrapBytes(superDisplay ?? ''));
 
   if (superIdentityAsBytes !== '') {
     displayFinal = superIdentityAsBytes;
@@ -40,7 +43,7 @@ export const getIdentityDisplay = (_identity: any, _superIdentity: any) => {
     const identity = getIdentityRawDisplay(_identity);
 
     // check if identity has been byte encoded
-    const subIdentityAsBytes = u8aToString(u8aUnwrapBytes(identity));
+    const subIdentityAsBytes = u8aToString(u8aUnwrapBytes(identity ?? ''));
 
     if (subIdentityAsBytes !== '') {
       displayFinal = subIdentityAsBytes;

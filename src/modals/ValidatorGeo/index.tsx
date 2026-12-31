@@ -1,8 +1,7 @@
 // Copyright 2023 @paritytech/polkadot-staking-dashboard authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { ButtonHelp, Polkicon } from '@polkadot-cloud/react';
-import { ellipsisFn } from '@polkadot-cloud/utils';
+import { ButtonHelp } from '@polkadot-cloud/react';
 import { useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHelp } from 'contexts/Help';
@@ -12,6 +11,7 @@ import { formatSize } from 'library/Graphs/Utils';
 import { GraphWrapper } from 'library/Graphs/Wrapper';
 import { useSize } from 'library/Hooks/useSize';
 import { Title } from 'library/Modal/Title';
+import { ValidatorHeader } from 'library/Modal/ValidatorHeader';
 import { StatusLabel } from 'library/StatusLabel';
 import type { ValidatorDetail } from '@polkawatch/ddp-client';
 import { useOverlay } from '@polkadot-cloud/react/hooks';
@@ -60,13 +60,7 @@ export const ValidatorGeo = () => {
   return (
     <>
       <Title title={t('validatorDecentralization')} />
-      <div className="header">
-        <Polkicon address={address} size={33} />
-        <h2>
-          &nbsp;&nbsp;
-          {identity === null ? ellipsisFn(address) : identity}
-        </h2>
-      </div>
+      <ValidatorHeader address={address} identity={identity} />
       <div
         className="body"
         style={{ position: 'relative', marginTop: '0.5rem' }}
