@@ -10,6 +10,7 @@ import { useIdentities } from 'contexts/Identities';
 import { useNotifications } from 'contexts/Notifications';
 import type { NotificationText } from 'contexts/Notifications/types';
 import { Polkicon } from '@polkadot-cloud/react';
+import { NamedAddress } from 'library/ListItem/Labels/NamedAddress';
 import { getIdentityDisplay } from 'library/ValidatorList/ValidatorItem/Utils';
 import type { PoolAccountProps } from '../types';
 import { Wrapper } from './Wrapper';
@@ -58,7 +59,7 @@ export const PoolAccount = ({
             <div className="icon">
               <Polkicon address={address} size={remToUnit('1.6rem')} />
             </div>
-            <h4>{display}</h4>
+            <NamedAddress name={display} address={address} />
           </>
         ) : (
           <>

@@ -13,7 +13,7 @@ export const Wrapper = styled.div`
   .account {
     width: 100%;
     display: flex;
-    flex-flow: row wrap;
+    flex-flow: row nowrap;
     align-items: center;
     padding: 0;
 
@@ -22,6 +22,7 @@ export const Wrapper = styled.div`
     }
 
     .icon {
+      flex-shrink: 0;
       position: relative;
       top: 0.1rem;
       margin-right: 0.5rem;
@@ -32,11 +33,29 @@ export const Wrapper = styled.div`
       > .addr {
         opacity: 0.75;
       }
+
+      /* The role columns are narrow, so the address goes under the name. */
+      &.with-address {
+        display: flex;
+        flex-flow: column nowrap;
+        flex: 0 1 auto;
+        min-width: 0;
+
+        > .name {
+          overflow-wrap: anywhere;
+        }
+
+        > .address {
+          font-size: 0.88rem;
+          opacity: 0.75;
+        }
+      }
     }
 
     > :last-child {
       display: flex;
       flex-flow: row-reverse wrap;
+      flex-shrink: 0;
       margin-left: 0.5rem;
 
       > .copy {

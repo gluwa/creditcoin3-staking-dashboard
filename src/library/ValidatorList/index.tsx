@@ -80,7 +80,12 @@ export const ValidatorListInner = ({
   const { activeEra } = useNetworkMetrics();
   const { activeAccount } = useActiveAccounts();
   const { setModalResize } = useOverlay().modal;
-  const { injectValidatorListData, sessionValidators } = useValidators();
+  const {
+    injectValidatorListData,
+    sessionValidators,
+    validatorIdentities,
+    validatorSupers,
+  } = useValidators();
   const { getNomineesStatus } = useNominationStatus();
   const { getPoolNominationStatus } = useBondedPools();
   const { applyFilter, applyOrder, applySearch } = useValidatorFilters();
@@ -313,7 +318,15 @@ export const ValidatorListInner = ({
   // List ui changes / validator changes trigger re-render of list.
   useEffect(() => {
     if (allowFilters && fetched) handleValidatorsFilterUpdate();
-  }, [order, isSyncing, includes?.length, excludes?.length, sessionValidators]);
+  }, [
+    order,
+    isSyncing,
+    includes?.length,
+    excludes?.length,
+    sessionValidators,
+    validatorIdentities,
+    validatorSupers,
+  ]);
 
   // Handle modal resize on list format change.
   useEffect(() => {

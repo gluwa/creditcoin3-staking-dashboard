@@ -9,6 +9,12 @@ import { useStaking } from 'contexts/Staking';
 import { MaxEraRewardPointsEras } from 'consts';
 import { getIdentityRawDisplay } from 'library/ValidatorList/ValidatorItem/Utils';
 
+// Lowercase a raw on-chain name for searching, decoding it first if it is byte encoded.
+const toSearchable = (raw: string | null) => {
+  const name = raw ?? '';
+  return (u8aToString(u8aUnwrapBytes(name)) || name).toLowerCase();
+};
+
 export const useValidatorFilters = () => {
   const { t } = useTranslation('library');
   const {
@@ -17,6 +23,7 @@ export const useValidatorFilters = () => {
     validatorIdentities,
     validatorSupers,
     validatorEraPointsHistory,
+    validatorsFetched,
   } = useValidators();
   const { erasStakersSyncing, getLowestRewardFromStaker } = useStaking();
 
@@ -25,9 +32,11 @@ export const useValidatorFilters = () => {
    * identities. Returns the updated filtered list.
    */
   const filterMissingIdentity = (list: any) => {
-    // Return lsit early if identity sync has not completed.
+    // Return list early if identities have not been fetched yet. Once they have, it is valid for
+    // either to be empty: not every network has validators that are sub-accounts.
     if (
-      !Object.values(validatorIdentities).length ||
+      validatorsFetched !== 'synced' &&
+      !Object.values(validatorIdentities).length &&
       !Object.values(validatorSupers).length
     ) {
       return list;
@@ -225,29 +234,29 @@ export const useValidatorFilters = () => {
       return list;
     }
 
+    const term = searchTerm.toLowerCase();
     const filteredList: any = [];
     for (const validator of list) {
-      const identity = validatorIdentities[validator.address] ?? null;
-      const identityRaw = getIdentityRawDisplay(identity) ?? '';
-      const identityAsBytes = u8aToString(u8aUnwrapBytes(identityRaw));
-      const identitySearch = (
-        identityAsBytes === '' ? identityRaw : identityAsBytes
-      ).toLowerCase();
-
-      const superIdentity = validatorSupers[validator.address] ?? null;
-      const superIdentityRaw =
-        getIdentityRawDisplay(superIdentity?.identity) ?? '';
-      const superIdentityAsBytes = u8aToString(
-        u8aUnwrapBytes(superIdentityRaw)
+      const identityName = toSearchable(
+        getIdentityRawDisplay(validatorIdentities[validator.address])
       );
-      const superIdentitySearch = (
-        superIdentityAsBytes === '' ? superIdentityRaw : superIdentityAsBytes
-      ).toLowerCase();
+      const superIdentity = validatorSupers[validator.address];
+      const superName = toSearchable(
+        getIdentityRawDisplay(superIdentity?.identity)
+      );
+      // The sub-account name is only displayed behind another name, so only search it then.
+      const subName =
+        superName !== '' || identityName !== ''
+          ? toSearchable(superIdentity?.superOf?.[1]?.Raw ?? null)
+          : '';
 
       if (
-        validator.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        identitySearch.includes(searchTerm.toLowerCase()) ||
-        superIdentitySearch.includes(searchTerm.toLowerCase())
+        [
+          validator.address.toLowerCase(),
+          identityName,
+          superName,
+          subName,
+        ].some((value) => value.includes(term))
       )
         filteredList.push(validator);
     }
