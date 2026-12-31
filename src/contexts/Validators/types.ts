@@ -41,8 +41,12 @@ export interface IdentityItem {
   judgements: AnyJson[];
 }
 
-// New structure: Identity is now an array where [0] contains the identity object
-export type Identity = [IdentityItem | null, null] | null;
+// `identityOf` returns the registration itself or, on runtimes that store usernames with it, a
+// `[registration, username]` tuple. Use `getIdentityRawDisplay` to read the name from either.
+export type Identity =
+  | IdentityItem
+  | [IdentityItem | null, string | null]
+  | null;
 
 export interface ValidatorSuper {
   identity: Identity;

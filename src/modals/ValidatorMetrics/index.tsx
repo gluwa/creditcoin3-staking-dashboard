@@ -1,8 +1,8 @@
 // Copyright 2023 @paritytech/polkadot-staking-dashboard authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { ButtonHelp, ModalPadding, Polkicon } from '@polkadot-cloud/react';
-import { ellipsisFn, planckToUnit } from '@polkadot-cloud/utils';
+import { ButtonHelp, ModalPadding } from '@polkadot-cloud/react';
+import { planckToUnit } from '@polkadot-cloud/utils';
 import BigNumber from 'bignumber.js';
 import { useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,7 @@ import { formatSize } from 'library/Graphs/Utils';
 import { GraphWrapper } from 'library/Graphs/Wrapper';
 import { useSize } from 'library/Hooks/useSize';
 import { Title } from 'library/Modal/Title';
+import { ValidatorHeader } from 'library/Modal/ValidatorHeader';
 import { StatWrapper, StatsWrapper } from 'library/Modal/Wrappers';
 import { StatusLabel } from 'library/StatusLabel';
 import { useOverlay } from '@polkadot-cloud/react/hooks';
@@ -80,13 +81,7 @@ export const ValidatorMetrics = () => {
   return (
     <>
       <Title title={t('validatorMetrics')} />
-      <div className="header">
-        <Polkicon address={address} size={33} />
-        <h2>
-          &nbsp;&nbsp;
-          {identity === null ? ellipsisFn(address) : identity}
-        </h2>
-      </div>
+      <ValidatorHeader address={address} identity={identity} />
 
       <ModalPadding horizontalOnly>
         <StatsWrapper>
