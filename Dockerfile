@@ -1,7 +1,7 @@
 # hadolint global ignore=DL3016
 
 # build environment
-FROM node:24@sha256:392e1e23f34da768d8d1f4e502b64f200d3be3465934d4b7930f57d7e2fc1989 AS build
+FROM node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
 # DO-2998: include this stage (node_modules) in the BuildKit SBOM attestation, so Docker Scout
 # sees the npm packages bundled into the static site.
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
