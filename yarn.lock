@@ -186,7 +186,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.22.5, @babel/runtime@npm:^7.23.2":
+"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.22.5, @babel/runtime@npm:^7.23.2":
   version: 7.29.20
   resolution: "@babel/runtime@npm:7.29.20"
   checksum: 485ba56fd45212dba503ca849e399e0c02f59853a542b5371156bcc94253afc841ddc06ae63dee5d3e25579a845a299e185e5add1cf589a7378c261fff433905
@@ -6795,7 +6795,7 @@ __metadata:
     react: ^18.2.0
     react-chartjs-2: ^5.2.0
     react-dom: ^18.2.0
-    react-error-boundary: ^4.0.11
+    react-error-boundary: ^6.1.7
     react-helmet: ^6.1.0
     react-i18next: ^14.0.0
     react-qr-reader: ^2.2.1
@@ -6980,14 +6980,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-error-boundary@npm:^4.0.11":
-  version: 4.0.11
-  resolution: "react-error-boundary@npm:4.0.11"
-  dependencies:
-    "@babel/runtime": ^7.12.5
+"react-error-boundary@npm:^6.1.7":
+  version: 6.1.7
+  resolution: "react-error-boundary@npm:6.1.7"
   peerDependencies:
-    react: ">=16.13.1"
-  checksum: b3c157fea4e8f78411e9aa0fbf5241f6907b66ede1cd8b7bb22faaeb0339ebeb3dc8e63bf90ef3f740bfa8fd994ca6edf975089cd371b664ad6c2735e7512d38
+    "@types/react": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 6bc164c18b3c980cd9ec392631193b30cea8001fceef50a27226c4b509e72d9a10d027d93d5b9373c70ccc9ccf5f4b72fcc82b941ea948a6210704cabffcce2a
   languageName: node
   linkType: hard
 
